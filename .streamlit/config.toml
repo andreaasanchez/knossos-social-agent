@@ -1,0 +1,23 @@
+# Aspecto de la app con la marca de Knossos
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"     # oculta el botón «Deploy» y menús de desarrollo
+
+[theme]
+base = "dark"
+primaryColor = "#E94307"
+backgroundColor = "#0A0A0A"
+secondaryBackgroundColor = "#171514"
+textColor = "#F7FDF2"
+borderColor = "#2A2522"
+linkColor = "#F5A84A"
+font = "Montserrat"
+baseRadius = "10px"
+headingFontWeights = [700, 700, 700, 600, 600, 600]
+
+[[theme.fontFaces]]
+family = "Montserrat"
+url = "app/static/Montserrat.ttf"
+weight = "100 900"

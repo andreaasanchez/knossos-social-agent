@@ -1,0 +1,15 @@
+# Dos procesos que comparten datos: la app (para conversar y aprobar) y el worker (automático).
+services:
+  app:
+    build: .
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0
+    env_file: .env
+    ports: ["8501:8501"]
+    volumes: [./weeks:/app/weeks, ./editorial:/app/editorial, ./context:/app/context, ./library:/app/library, ./config.yaml:/app/config.yaml, ./assets:/app/assets]
+    restart: unless-stopped
+  worker:
+    build: .
+    command: python worker.py
+    env_file: .env
+    volumes: [./weeks:/app/weeks, ./editorial:/app/editorial, ./context:/app/context, ./library:/app/library, ./backups:/app/backups, ./config.yaml:/app/config.yaml, ./assets:/app/assets]
+    restart: unless-stopped

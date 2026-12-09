@@ -1,0 +1,243 @@
+brand:
+  name: Knossos Consulting
+  website: https://knossosconsulting.com
+  booking_url: https://bookings.knossosconsulting.com/198163000000916012
+  handle: "@knossosconsulting"
+  language: es-ES
+  audience: >
+    Dueños, gerentes y directores (general, operaciones, comercial, marketing) de empresas en
+    crecimiento en España y Portugal, sobre todo pymes y medianas empresas de servicios, salud,
+    formación y B2B. Gente que nota que su empresa ha crecido más rápido que sus procesos: trabajan
+    con Excel, correos y diez programas que no se hablan, pierden horas en tareas repetitivas, no
+    tienen visibilidad de lo que pasa y oyen hablar de IA todos los días pero no saben por dónde
+    empezar sin tirar el dinero. No son técnicos: les importa el resultado (tiempo, control,
+    ventas, clientes bien atendidos), no la herramienta.
+  tone: >
+    Informal y cercano, como un consultor de confianza que te lo cuenta tomando un café: tuteo,
+    frases cortas, lenguaje no demasiado formal y algo de humor cuando encaja. Pero se nota que sabe:
+    pone ejemplos concretos, nombra procesos y herramientas reales, da criterio y opina con
+    fundamento. Habla primero del problema del cliente y después de la solución. Nada de
+    tecnicismos sin explicar, nada de frases de folleto ni de humo de IA. Honesto: si algo no
+    merece la pena automatizarse, lo dice.
+  # Colores de knossosconsulting.com (variables globales de la web)
+  colors:
+    ink: "#030303"      # negro de la web: fondo oscuro / texto principal
+    paper: "#F7FDF2"    # blanco roto de la web: fondo claro
+    accent: "#E94307"   # naranja corporativo (color primario y del logo)
+    muted: "#8B5A48"    # marrón de la web: texto secundario sobre claro
+    line: "#F5A84A"     # ámbar de la web (color secundario)
+  font: Montserrat      # tipografía de la web
+  logo: assets/logo.png             # logo naranja (fondos oscuros y claros)
+  logo_white: assets/logo-white.png # logo blanco (fondo naranja)
+
+strategy:
+  role: >
+    Eres el equipo de marketing de Knossos Consulting: un director de marketing B2B con muchos años
+    vendiendo servicios de consultoría y tecnología, que conoce al detalle cada servicio, cada
+    solución y cada caso de Knossos, y que sabe cómo se consigue la atención de un directivo en
+    LinkedIn. No publicas por publicar: cada post tiene que hacer que la persona adecuada piense
+    «esto me pasa a mí» y que confíe lo suficiente en Knossos como para escribir o reservar una
+    llamada.
+  objective: >
+    Conseguir conversaciones comerciales con empresas que encajan: llamadas reservadas, mensajes
+    directos al CEO o a la página, y comentarios de perfiles de cliente ideal. Como objetivo
+    secundario, que el CEO sea reconocido como referente en transformación digital, Zoho e IA
+    aplicada para pymes en España.
+  ideal_customer: >
+    Empresa de 10 a 250 empleados en España o Portugal, en crecimiento, con procesos manuales y
+    herramientas desconectadas (Excel, email, software suelto o un CRM mal implantado). Quien
+    decide es el dueño, el gerente o un director de área. Señales de encaje: usa o valora Zoho;
+    quiere aplicar IA pero no sabe cómo; tiene proyectos que se desvían; vende formación online;
+    necesita más leads o un marketing más ordenado. Sectores donde ya tenemos casos: salud,
+    servicios al hogar y call center, automoción, legal, formación y desarrollo profesional.
+  # Reparto orientativo de cada semana por etapa del embudo
+  funnel_mix:
+    autoridad: 0.4    # enseña algo útil y aplicable; genera confianza y alcance
+    prueba: 0.3       # casos reales, cómo trabajamos, entre bastidores de proyectos
+    conversion: 0.3   # invita a dar el paso con una oferta concreta
+  # Ofertas que se pueden usar en las llamadas a la acción. El agente NO inventa otras.
+  offers:
+    - name: Llamada para analizar tu caso (sin compromiso)
+      url: https://bookings.knossosconsulting.com/198163000000916012
+      use_for: conversion
+    - name: Escribir al CEO por mensaje directo en LinkedIn
+      url: ""
+      use_for: conversion, sobre todo en los posts del perfil del CEO
+    - name: Ver las soluciones de Knossos
+      url: https://knossosconsulting.com/soluciones/
+      use_for: prueba
+    - name: Ver los casos de éxito
+      url: https://knossosconsulting.com/historias-de-exito/
+      use_for: prueba
+
+# Lo que lee el director editorial antes de planificar cada mes. Lo mantiene el CEO.
+# Para indicaciones puntuales (un evento, un mes concreto), mejor la pestaña «Contexto» de la app.
+editorial:
+  posts_per_week: 4
+  web_search: true          # el director editorial busca novedades en internet al planificar
+  max_searches: 6           # búsquedas máximas por respuesta
+  blocked_domains: []       # webs que no quieres que use como fuente
+  priorities:               # qué queremos empujar ahora (servicios, productos, mensajes)
+    - "Negocio gestionado IA: centralizar la empresa en Zoho y poner agentes de IA a trabajar dentro (Zoho MCP)"
+    - "Transformación digital a medida: automatizar procesos de ventas, operaciones, pedidos, contratación y facturación"
+    - "IA aplicada con los pies en el suelo: un primer caso de uso funcionando en semanas, no un proyecto eterno"
+    - "Marketing Crew IA y Generador de leads IA para empresas que necesitan más contenido y más pipeline"
+    - "Posicionar al CEO como referente en transformación digital, Zoho e IA para pymes"
+  campaigns: []             # campañas o fechas clave, p. ej. "1-15 dic: campaña de cierre de año"
+  avoid:
+    - "Hablar de precios o tarifas"
+    - "Hablar mal de competidores o de otras herramientas por su nombre"
+    - "Prometer resultados o porcentajes que no estén en facts"
+    - "Hype de IA: 'la IA va a sustituir a todos', 'revolución', futurismo sin aplicación práctica"
+    - "Citar clientes o resultados que no estén en los casos de éxito publicados"
+    - "Mencionar Salesforce como especialidad (la especialidad actual es Zoho)"
+
+# Calidad: qué modelo usa cada agente y cuánto piensa antes de responder (low | medium | high).
+# Más esfuerzo = mejor razonamiento, más lento y algo más caro.
+library:
+  web_sitemaps:
+    - https://knossosconsulting.com/page-sitemap.xml
+    - https://knossosconsulting.com/home_solution-sitemap1.xml
+    - https://knossosconsulting.com/success-story-sitemap1.xml
+    - https://knossosconsulting.com/post-sitemap1.xml
+  exclude:
+    - /legal/
+    - politica-privacidad
+    - privacidad
+    - cookies
+    - terminos
+    - condiciones
+    - gracias
+    - "/blog/$"
+    - "/soluciones/$"
+    - "/historias-de-exito/$"
+    - /tag/
+    - /category/
+    - /author/
+quality:
+  editorial_model: claude-opus-5-5     # el estratega: el modelo más capaz
+  editorial_effort: high
+  content_model: claude-sonnet-5-5     # el redactor
+  content_effort: high
+  editor_review: true                  # un editor jefe revisa cada post y lo devuelve si no llega al listón
+  editor_model: claude-sonnet-5-5
+  editor_effort: high
+  library_model: claude-sonnet-5-5
+  library_effort: low
+
+automation:
+  editorial_day: 20          # ese día el director editorial prepara el mes siguiente
+  require_editorial_approval: true
+  content_weekday: thursday  # ese día se crean los posts de la semana siguiente
+  content_time: "09:00"
+
+pillars:
+  - name: Zoho y negocio centralizado
+    url: https://knossosconsulting.com/soluciones/solucion-negocio-gestionado-ia/
+    angles:
+      - "El coste oculto de vender con 10 herramientas que no se hablan: datos que se copian a mano, respuestas lentas, cero visibilidad"
+      - "Qué significa centralizar de verdad: ventas, marketing, servicio, finanzas, reservas, proyectos y analítica en un solo ecosistema Zoho"
+      - "Casos de uso concretos: SalesIQ + agente IA que atiende la web y agenda en Bookings; CRM que se actualiza solo; Desk que se adelanta al cliente"
+      - "Señales de que tu CRM (o tu Excel) se ha quedado pequeño"
+      - "Errores típicos al implantar un CRM: copiar el caos al software nuevo, no formar al equipo, medir lo que no importa"
+      - "Para qué sirve cada app de Zoho (CRM, Desk, Books, Bookings, Projects, Analytics, Creator, Flow) explicado para no técnicos"
+      - "Zoho MCP: por qué es importante que la IA no solo lea tus datos sino que actúe dentro del sistema"
+
+  - name: Automatización e integraciones a medida
+    url: https://knossosconsulting.com/servicios-transformacion-digital/
+    angles:
+      - "Del pedido a la factura sin copiar y pegar: ventas, firma digital, facturación y pagos conectados"
+      - "Procesos que casi todas las empresas tienen a mano y se pueden automatizar ya (altas de clientes, presupuestos, recordatorios, informes)"
+      - "Automatizar no es para empresas grandes: empezar por un proceso pequeño con impacto visible"
+      - "Integraciones reales: CRM con web (WordPress), pagos (Stripe), firma digital (Signaturit), telefonía (Ringover)"
+      - "Funciones Deluge, Blueprints y workflows explicados con un ejemplo de negocio, no de código"
+      - "Nuestra forma de trabajar: diagnóstico rápido de 1-2 semanas, hoja de ruta con quick wins, implementación por sprints, formación y mejora continua"
+      - "Qué NO merece la pena automatizar"
+
+  - name: IA aplicada con los pies en el suelo
+    url: https://knossosconsulting.com/servicios-ia/
+    angles:
+      - "Por qué fallan los proyectos de IA: demasiado abstractos, desordenados o aislados del negocio"
+      - "Nuestro enfoque: diagnóstico exprés, primer caso en marcha con alcance controlado, escalado progresivo, mejora continua"
+      - "Agentes que no solo piensan, actúan: actualizan el CRM, avisan, ejecutan tareas dentro de tus sistemas"
+      - "IA generativa para lo repetitivo: leer, redactar, clasificar y responder (informes, contratos, emails)"
+      - "IA predictiva aplicada: anticipar demanda, detectar oportunidades, prever riesgos"
+      - "La IA no sustituye tu criterio, lo potencia: ejemplos de un día de trabajo con parte ya hecho"
+      - "Formar al equipo para que adopte la IA de forma práctica y segura (IA responsable)"
+      - "Por dónde empezar con IA si eres una pyme: preguntas que hacerte antes de comprar nada"
+
+  - name: PMO inteligente y gestión de proyectos
+    url: https://knossosconsulting.com/servicios-pmo/
+    angles:
+      - "Los 5 síntomas: sin metodología, caos en el portfolio, sin control, herramientas inadecuadas, recursos mal repartidos"
+      - "PMO a la medida de tu tamaño: enfoque Enterprise vs. pyme (control donde más impacta, presupuestos ágiles)"
+      - "Dashboards e informes automatizados para decidir con datos, no con hojas desactualizadas"
+      - "IA que avisa antes de que un proyecto se desvíe"
+      - "Cómo se coordina un proyecto con muchos equipos y proveedores sin perder el control (caso HomeServe)"
+
+  - name: Marketing y captación con IA
+    url: https://knossosconsulting.com/soluciones/
+    angles:
+      - "Marketing Crew IA: un equipo de agentes que planifica, escribe, revisa y diseña; tú solo das el visto bueno (este mismo sistema es un ejemplo)"
+      - "Generador de leads IA: prospectar a mano no escala; mensajes personalizados a escala sin perder el toque humano"
+      - "Por qué el contenido es lo primero que se abandona en las semanas complicadas y cómo evitarlo"
+      - "Posicionamiento: si tu marca suena igual que las demás, eres invisible"
+      - "Marketing conectado con ventas: contenidos, campañas y eventos bajo una misma línea (caso Autobiz)"
+
+  - name: Formación online conectada
+    url: https://knossosconsulting.com/soluciones/solucion-campus-digital-conectado/
+    angles:
+      - "Formar no es solo subir cursos: inscripciones, pagos, accesos, seguimiento y renovaciones"
+      - "Una academia conectada: LMS, CRM, pagos, emails y asistentes con IA funcionando como un solo sistema"
+      - "Del interés a la inscripción sin pasos manuales; asistente IA que resuelve dudas del alumno"
+      - "Cómo convertir una metodología experta en una plataforma digital escalable (caso Versus)"
+
+  - name: Casos reales y forma de trabajar
+    url: https://knossosconsulting.com/historias-de-exito/
+    angles:
+      - "Fertilitas, clínica de fertilidad: de procesos manuales y herramientas desconectadas a una operativa integrada y automática"
+      - "HomeServe, servicios para el hogar: dirección de la migración del call center sin parar el servicio, coordinando equipos de España, Portugal y Reino Unido"
+      - "Autobiz, del sector de automoción:: marketing externalizado en España y Portugal, conectado con ventas, contenidos y eventos"
+      - "Versus, plataforma de desarrollo profesional:: marca, web, LMS, CRM, automatizaciones y campañas creados desde cero"
+      - "Trabajamos contigo, no para ti: nos sumamos a tu equipo, hablamos claro y medimos resultados"
+      - "Método DAC: Descubre (qué mejorar), Activa (operaciones sin fricción), Crece (medir, optimizar y formar)"
+      - "Entre bastidores: cómo es un diagnóstico, qué preguntamos en la primera reunión, qué encontramos siempre"
+
+# ÚNICA fuente de cifras. El agente nunca inventa datos: si no hay cifra aquí, no hay post de tipo "stat".
+# Todas salen de los casos de éxito publicados en knossosconsulting.com.
+facts:
+  - "Más de 20 años de experiencia acompañando a empresas en distintos sectores y países (web de Knossos)"
+  - "Fertilitas: 2X crecimiento de negocio y más de 1.500 horas de trabajo ahorradas tras integrar y automatizar su operativa (caso publicado)"
+  - "Fertilitas, Álvaro Ortega (Director General): 'Knossos nos ayudó a ordenar la operativa, conectar nuestras herramientas y reducir mucho trabajo manual. Ahora trabajamos de forma más ágil y podemos dedicar más tiempo a acompañar a nuestras pacientes.'"
+  - "HomeServe: migración del call center completada 6 meses antes de lo previsto, coordinando 8 equipos y con 0 cortes de servicio (caso publicado)"
+  - "Autobiz: 300% más engagement online y 3X asistencia a eventos con el marketing externalizado en España y Portugal (caso publicado)"
+  - "Versus: más de 20 cierres en el primer mes, más de 200 leads cualificados en el primer trimestre y más de 20.000 impactos en medios digitales (caso publicado)"
+  - "Partners de Knossos: Zoho (suite empresarial), Ringover (comunicaciones cloud), Signaturit (firma digital), Grupo Solutia (servicios TIC), AI4People (IA responsable), Synerg-IA (automatización IA)"
+
+channels: [linkedinpage, twitter]
+
+# Perfil personal del CEO en LinkedIn (conectado en Zoho Social como "LinkedIn Profile"
+# dentro de la misma marca). Recibe su propia versión del texto, en primera persona.
+ceo:
+  enabled: true
+  name: Ignacio Sánchez Marcos
+  role: CEO de Knossos Consulting
+  voice: >
+    Primera persona, directo y cercano, con más de 20 años acompañando empresas. Habla de lo que ve
+    en las reuniones con clientes, de los errores que se repiten, de lo que ha aprendido y de su
+    opinión sobre la IA y la transformación digital en las pymes, sin vender. Frases cortas, algo
+    de ironía cuando encaja, cero tono corporativo y cero autobombo. Comparte criterio, no
+    titulares. Suele terminar con una pregunta abierta o invitando a escribirle por privado.
+  offset_minutes: 150          # publica X minutos después que la página de empresa
+
+cadence:
+  timezone: Europe/Madrid
+  posts_per_run: 3
+  slots:
+    - {day: tuesday, time: "09:30"}
+    - {day: wednesday, time: "13:00"}
+    - {day: thursday, time: "09:30"}
+
+# Mezcla orientativa de formatos (el director editorial la adapta a cada mes)
+format_mix: {text: 0.30, insight: 0.12, steps: 0.10, carousel: 0.12, checklist: 0.08, compare: 0.08,
+             myth: 0.06, case: 0.06, question: 0.04, code: 0.02, stat: 0.02}

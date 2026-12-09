@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+{% if font_data %}<style>@font-face{font-family:"{{ font }}";src:url(data:font/ttf;base64,{{ font_data }}) format("truetype");font-weight:100 900;}</style>
+{% else %}<link href="https://fonts.googleapis.com/css2?family={{ font|replace(' ', '+') }}:wght@400;500;600;700;800&display=swap" rel="stylesheet">{% endif %}
+<style>
+  :root{--ink:{{c.ink}};--paper:{{c.paper}};--accent:{{c.accent}};--muted:{{c.muted}};--line:{{c.line}};}
+  body.light {--bg:var(--paper);--fg:var(--ink);--wire:var(--accent);--sub:var(--muted)}
+  body.dark  {--bg:var(--ink);--fg:var(--paper);--wire:var(--accent);--sub:color-mix(in srgb,var(--paper) 68%,var(--ink))}
+  body.accent{--bg:var(--accent);--fg:#fff;--wire:#fff;--sub:color-mix(in srgb,#fff 78%,var(--accent))}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:{{ 1200 if kind == 'xsummary' else 1080 }}px;height:{{ 1200 if kind == 'xsummary' else 1350 }}px}
+  body{font-family:"{{ font }}",system-ui,sans-serif;position:relative;overflow:hidden;
+       background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+  .frame{position:absolute;inset:96px 96px 88px 96px;display:flex;flex-direction:column}
+  .wire{position:absolute;left:0;top:0;pointer-events:none}
+  h1{font-weight:700;letter-spacing:-0.025em;line-height:1.04;max-width:16ch}
+  .body{font-size:36px;line-height:1.38;max-width:30ch;margin-top:40px;color:var(--sub)}
+  .foot{margin-top:auto;padding-top:56px;display:flex;justify-content:space-between;align-items:flex-end;
+        font-size:26px;font-weight:500;color:var(--sub)}
+  .logo img{height:38px;display:block}
+  .wordmark{font-size:32px;font-weight:700;letter-spacing:-0.02em;color:var(--fg)}
+  .idx{font-variant-numeric:tabular-nums}
+
+  .k-insight h1,.k-cover h1{font-size:96px;margin-top:auto}
+  .k-question h1{font-size:104px;line-height:1;max-width:13ch;margin-top:330px}
+  .k-question .body{margin-top:48px}
+
+  .k-steps h1{font-size:80px;margin-top:140px}
+  ol{list-style:none;margin-top:auto;position:relative}
+  ol::before{content:"";position:absolute;left:31px;top:32px;bottom:32px;width:3px;background:var(--wire)}
+  li{display:flex;gap:40px;align-items:center;font-size:42px;line-height:1.22;font-weight:500;padding:30px 0}
+  li .n{flex:0 0 64px;height:64px;border-radius:50%;background:var(--bg);border:3px solid var(--wire);
+        display:grid;place-items:center;font-size:28px;font-weight:700;color:var(--wire);position:relative;z-index:1}
+
+  .k-compare h1{font-size:88px;margin-top:40px}
+  .lanes{margin-top:auto;display:grid;gap:80px}
+  .lane h2{font-size:34px;font-weight:600;color:var(--sub);margin-bottom:22px}
+  .lane ul{list-style:none;display:flex;flex-direction:column;gap:26px;position:relative;padding-left:60px}
+  .lane ul::before{content:"";position:absolute;left:13px;top:20px;bottom:20px;border-left:3px dashed var(--sub);opacity:.6}
+  .lane.after ul::before{border-left:3px solid var(--wire);opacity:1}
+  .lane li{padding:0;font-size:46px;gap:0;position:relative}
+  .lane li::before{content:"";position:absolute;left:-56px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;
+                   background:var(--bg);border:3px solid var(--sub)}
+  .lane.before li{color:var(--sub)}
+  .lane.after li{font-weight:600}
+  .lane.after li::before{background:var(--wire);border-color:var(--wire)}
+
+  .k-stat .value{font-size:240px;font-weight:700;letter-spacing:-0.05em;line-height:.9;margin-top:auto}
+  .k-stat .label{font-size:44px;line-height:1.2;font-weight:600;max-width:20ch;margin-top:36px}
+  .k-stat .source{font-size:24px;color:var(--sub);margin-top:28px}
+
+
+  /* checklist */
+  .k-checklist h1{font-size:80px;margin-top:140px}
+  .checks{list-style:none;margin-top:auto;display:flex;flex-direction:column;gap:30px}
+  .checks li{padding:0;gap:32px;font-size:42px;font-weight:500;align-items:flex-start}
+  .box{flex:0 0 52px;height:52px;border:3px solid var(--wire);border-radius:10px;display:grid;place-items:center;margin-top:2px}
+  .box svg{width:30px;height:30px}
+  /* mito vs realidad */
+  .k-myth h1{font-size:76px}
+  .pairs{margin-top:auto;display:flex;flex-direction:column;gap:44px}
+  .pair .m{font-size:34px;color:var(--sub);text-decoration:line-through;text-decoration-thickness:2px}
+  .pair .r{font-size:40px;font-weight:600;margin-top:12px;padding-left:28px;border-left:5px solid var(--wire)}
+  .tag{font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+  .pair .tag.r-tag{color:var(--wire);border:0;padding:0;margin:20px 0 6px}
+  /* código */
+  .k-code h1{font-size:68px}
+  .code{margin-top:56px;background:color-mix(in srgb,var(--fg) 6%,var(--bg));border:2px solid color-mix(in srgb,var(--fg) 14%,var(--bg));
+        border-radius:22px;padding:40px 44px;font-family:"JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+        font-size:28px;line-height:1.5;white-space:pre-wrap;color:var(--fg);position:relative}
+  .code .lang{position:absolute;top:-18px;left:36px;background:var(--wire);color:var(--bg);font-family:inherit;
+              font-size:20px;font-weight:700;padding:4px 16px;border-radius:999px}
+  .k-code .body{margin-top:44px;font-size:34px}
+  /* evento */
+  .k-event .date{margin-top:110px;display:flex;align-items:flex-end;gap:28px}
+  .k-event .day{font-size:260px;font-weight:800;line-height:.8;letter-spacing:-0.05em;color:var(--wire)}
+  .k-event .mon{font-size:56px;font-weight:700;text-transform:uppercase;line-height:1.1;padding-bottom:12px}
+  .k-event h1{font-size:76px;margin-top:auto}
+  .k-event .meta{font-size:34px;color:var(--sub);margin-top:28px}
+  .pill{display:inline-block;margin-top:40px;background:var(--wire);color:var(--bg);font-size:32px;font-weight:700;
+        padding:18px 34px;border-radius:999px}
+  /* caso de éxito */
+  .k-case .client{font-size:96px;font-weight:800;letter-spacing:-0.03em;line-height:1;margin-top:130px}
+  .k-case h1{font-size:44px;font-weight:600;margin-top:24px;max-width:24ch;color:var(--sub)}
+  .rows{margin-top:auto;display:flex;flex-direction:column;gap:34px;position:relative;padding-left:56px}
+  .rows::before{content:"";position:absolute;left:13px;top:18px;bottom:18px;width:3px;background:var(--wire)}
+  .row{position:relative}
+  .row::before{content:"";position:absolute;left:-56px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--wire)}
+  .row:last-child::before{background:var(--wire)}
+  .row .t{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wire)}
+  .row .d{font-size:36px;line-height:1.3;margin-top:6px}
+
+  /* captura propia enmarcada */
+  .k-shot h1{font-size:64px;max-width:18ch}
+  .k-shot .body{font-size:30px;margin-top:22px}
+  .shotwrap{margin-top:auto;border-radius:22px;overflow:hidden;background:#fff;
+            box-shadow:0 30px 80px rgba(0,0,0,.35);border:2px solid color-mix(in srgb,var(--fg) 14%,var(--bg))}
+  .shotbar{height:40px;background:#EDEDED;display:flex;align-items:center;gap:10px;padding:0 18px}
+  .shotbar i{width:13px;height:13px;border-radius:50%;background:#C9C9C9;display:block}
+  .shotbar i:first-child{background:var(--accent)}
+  .shotwrap img{display:block;width:100%;max-height:{{ 760 if v.body else 840 }}px;object-fit:cover;object-position:top}
+
+  /* resumen de carrusel para X */
+  .k-xsummary h1{font-size:70px;max-width:20ch}
+  .k-xsummary .tag{font-size:24px;margin-bottom:22px}
+  .xlist{list-style:none;margin-top:auto;display:flex;flex-direction:column;gap:20px;position:relative}
+  .xlist::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:3px;background:var(--wire)}
+  .xlist li{display:flex;gap:28px;align-items:center;font-size:36px;font-weight:600;padding:0;line-height:1.2}
+  .xlist .n{flex:0 0 48px;height:48px;border-radius:50%;background:var(--bg);border:3px solid var(--wire);display:grid;
+            place-items:center;font-size:22px;font-weight:700;color:var(--wire);position:relative;z-index:1}
+  .xmore{font-size:28px;font-weight:600;color:var(--wire);margin-top:34px}
+  .k-slide h1{font-size:80px;margin-top:auto}
+  .k-slide .body{font-size:38px;max-width:28ch}
+  .k-cta h1{font-size:84px;margin-top:auto}
+  .url{font-size:34px;font-weight:600;color:var(--wire);margin-top:40px}
+</style></head>
+<body class="{{theme}}">
+
+{# Motivo gráfico: un "cable" de automatización. Cambia de forma según el formato para dar variedad;
+   en carruseles cruza las slides a la misma altura y se lee como un flujo continuo al deslizar. #}
+{% if kind in ['slide','cover','cta'] %}
+<svg class="wire" style="top:150px" width="1080" height="40">
+  <line x1="{{ 96 if first else 0 }}" y1="20" x2="{{ 300 if last else 1080 }}" y2="20" stroke="var(--wire)" stroke-width="3"/>
+  <circle cx="{{ 96 if first else 140 }}" cy="20" r="13" fill="var(--wire)"/>
+  {% if not last %}<circle cx="560" cy="20" r="7" fill="var(--bg)" stroke="var(--wire)" stroke-width="3"/>{% endif %}
+</svg>
+{% elif kind in ['insight','stat'] %}
+<svg class="wire" style="top:96px" width="1080" height="260">
+  <path d="M600 40 H760 V150 H984 V260" fill="none" stroke="var(--wire)" stroke-width="3"/>
+  <circle cx="600" cy="40" r="13" fill="var(--wire)"/>
+  <circle cx="760" cy="150" r="8" fill="var(--bg)" stroke="var(--wire)" stroke-width="3"/>
+  <circle cx="984" cy="150" r="8" fill="var(--bg)" stroke="var(--wire)" stroke-width="3"/>
+</svg>
+{% elif kind == 'question' %}
+<svg class="wire" width="1080" height="420">
+  <path d="M110 0 V240 H140" fill="none" stroke="var(--wire)" stroke-width="3"/>
+  <circle cx="110" cy="240" r="13" fill="var(--wire)"/>
+  <circle cx="200" cy="240" r="8" fill="var(--bg)" stroke="var(--wire)" stroke-width="3"/>
+  <circle cx="260" cy="240" r="8" fill="var(--bg)" stroke="var(--wire)" stroke-width="3"/>
+</svg>
+{% endif %}
+
+<div class="frame k-{{kind}}">
+  {% if kind in ['insight','cover','question'] %}
+    <h1>{{ v.headline }}</h1>
+    {% if v.body %}<p class="body">{{ v.body }}</p>{% endif %}
+  {% elif kind == 'steps' %}
+    <h1>{{ v.headline }}</h1>
+    <ol>{% for s in v.steps %}<li><span class="n">{{ loop.index }}</span><span>{{ s }}</span></li>{% endfor %}</ol>
+  {% elif kind == 'compare' %}
+    <h1>{{ v.headline }}</h1>
+    <div class="lanes">
+      <div class="lane before"><h2>Hoy</h2><ul>{% for s in v.before %}<li>{{ s }}</li>{% endfor %}</ul></div>
+      <div class="lane after"><h2>Con el proceso bien hecho</h2><ul>{% for s in v.after %}<li>{{ s }}</li>{% endfor %}</ul></div>
+    </div>
+  {% elif kind == 'checklist' %}
+    <h1>{{ v.headline }}</h1>
+    <ul class="checks">{% for s in v['items'] %}<li><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--wire)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{ s }}</span></li>{% endfor %}</ul>
+  {% elif kind == 'myth' %}
+    <h1>{{ v.headline }}</h1>
+    <div class="pairs">{% for p in v.pairs %}<div class="pair"><div class="tag">Mito</div><div class="m">{{ p.myth }}</div>
+      <div class="tag r-tag">Realidad</div><div class="r">{{ p.reality }}</div></div>{% endfor %}</div>
+  {% elif kind == 'code' %}
+    <h1>{{ v.headline }}</h1>
+    <div class="code"><span class="lang">{{ v.language or 'Deluge' }}</span>{{ v.code }}</div>
+    {% if v.body %}<p class="body">{{ v.body }}</p>{% endif %}
+  {% elif kind == 'event' %}
+    <div class="date"><span class="day">{{ v.event.day }}</span><span class="mon">{{ v.event.month }}</span></div>
+    <h1>{{ v.headline }}</h1>
+    <div class="meta">{{ v.event.details }}</div>
+    {% if v.event.cta %}<div><span class="pill">{{ v.event.cta }}</span></div>{% endif %}
+  {% elif kind == 'case' %}
+    <div class="client">{{ v.case.client }}</div>
+    <h1>{{ v.headline }}</h1>
+    <div class="rows">
+      <div class="row"><div class="t">Reto</div><div class="d">{{ v.case.challenge }}</div></div>
+      <div class="row"><div class="t">Solución</div><div class="d">{{ v.case.solution }}</div></div>
+      <div class="row"><div class="t">Resultado</div><div class="d">{{ v.case.result }}</div></div>
+    </div>
+  {% elif kind == 'shot' %}
+    <h1>{{ v.headline }}</h1>
+    {% if v.body %}<p class="body">{{ v.body }}</p>{% endif %}
+    <div class="shotwrap"><div class="shotbar"><i></i><i></i><i></i></div><img src="{{ shot }}"></div>
+  {% elif kind == 'xsummary' %}
+    <div class="tag">{{ v.tag or ("Carrusel · " ~ (v.slides|length) ~ " claves") }}</div>
+    <h1>{{ v.headline }}</h1>
+    <ul class="xlist">{% for s in v.slides[:6] %}<li><span class="n">{{ loop.index }}</span><span>{{ s.title }}</span></li>{% endfor %}</ul>
+    <div class="xmore">{{ v.more or "El carrusel completo, en nuestro LinkedIn" }}</div>
+  {% elif kind == 'stat' %}
+    <div class="value" style="{% if v.stat.value|length > 7 %}font-size:120px{% elif v.stat.value|length > 4 %}font-size:170px{% endif %}">{{ v.stat.value }}</div>
+    <div class="label">{{ v.stat.label }}</div>
+    {% if v.stat.source %}<div class="source">Fuente: {{ v.stat.source }}</div>{% endif %}
+  {% elif kind == 'slide' %}
+    <h1>{{ s.title }}</h1><p class="body">{{ s.body }}</p>
+  {% elif kind == 'cta' %}
+    <h1>{{ v.cta or 'Hablemos de tu caso' }}</h1><div class="url">{{ site }}</div>
+  {% endif %}
+  <div class="foot">
+    <span class="logo">{% if logo %}<img src="{{ logo }}" alt="">{% else %}<span class="wordmark">Knossos</span>{% endif %}</span>
+    <span class="idx">{% if total %}{{ index }}/{{ total }}{% else %}{{ handle }}{% endif %}</span>
+  </div>
+</div>
+</body></html>

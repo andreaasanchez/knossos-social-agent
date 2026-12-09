@@ -1,0 +1,22 @@
+# Secretos: NUNCA en git
+.env
+
+# Datos que genera y edita el equipo desde la app (viven en el servidor)
+weeks/
+editorial/
+library/
+backups/
+context/
+
+# Python / sistema
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+
+# Configuración local del editor y herramientas
+.idea/
+.run/
+.claude/
+.agents/
