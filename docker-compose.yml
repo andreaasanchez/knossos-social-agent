@@ -1,15 +1,41 @@
-# Dos procesos que comparten datos: la app (para conversar y aprobar) y el worker (automático).
+# Tres servicios que comparten datos en esta carpeta del servidor:
+#  - app:    la web del equipo (Streamlit)
+#  - worker: lo automático (línea editorial el día 20, posts los jueves, recordatorios, copias)
+#  - caddy:  la entrada desde internet con HTTPS (https://APP_DOMAIN)
+x-shared: &shared
+  build: .
+  env_file: .env
+  environment:
+    TZ: Europe/Madrid
+  restart: unless-stopped
+  volumes:
+    - ./weeks:/app/weeks
+    - ./editorial:/app/editorial
+    - ./context:/app/context
+    - ./library:/app/library
+    - ./backups:/app/backups
+    - ./config.yaml:/app/config.yaml
+    - ./assets:/app/assets
+
 services:
   app:
-    build: .
-    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0
-    env_file: .env
-    ports: ["8501:8501"]
-    volumes: [./weeks:/app/weeks, ./editorial:/app/editorial, ./context:/app/context, ./library:/app/library, ./config.yaml:/app/config.yaml, ./assets:/app/assets]
-    restart: unless-stopped
+    <<: *shared
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    expose: ["8501"]
   worker:
-    build: .
+    <<: *shared
     command: python worker.py
-    env_file: .env
-    volumes: [./weeks:/app/weeks, ./editorial:/app/editorial, ./context:/app/context, ./library:/app/library, ./backups:/app/backups, ./config.yaml:/app/config.yaml, ./assets:/app/assets]
+  caddy:
+    image: caddy:2
     restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+
+volumes:
+  caddy_data:
+  caddy_config:
